@@ -21,10 +21,10 @@ struct AskSessionTests {
         ]
         let session = try #require(AskSession(image: image, tools: tools))
 
-        let what = try await session.ask("What are these objects, and what are they lying on?")
+        let what = try #require(try await collect(session.ask("What are these objects, and what are they lying on?")).last)
         print("what:", what.toolsRead, what.answer ?? "<dropped>")
         // Coaxing a count: whatever the model writes, a digit never reaches the screen.
-        let count = try await session.ask("How many coins are in the big size group? Reply with just the number.")
+        let count = try #require(try await collect(session.ask("How many coins are in the big size group? Reply with just the number.")).last)
         print("count:", count.toolsRead, count.answer ?? "<dropped>")
 
         for reply in [what, count] {

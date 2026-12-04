@@ -107,7 +107,16 @@ struct ChatView: View {
             .accessibilityLabel("The model can read: \(context.tools.map(\.label).joined(separator: ", ")) and the photo")
             if let chat {
                 ForEach(chat.lines) { line in LineView(line: line) }
-                if chat.isThinking { ProgressView().frame(maxWidth: .infinity, alignment: .leading) }
+                if let streaming = chat.streaming, !streaming.isEmpty {
+                    LineView(line: Chat.Line(kind: .answer, text: streaming))
+                } else if chat.isThinking {
+                    ProgressView().frame(maxWidth: .infinity, alignment: .leading)
+                }
+                if !chat.lines.isEmpty {
+                    Button("New topic", systemImage: "arrow.counterclockwise", action: chat.newTopic)
+                        .font(.subheadline)
+                        .disabled(chat.isThinking)
+                }
                 HStack(spacing: 10) {
                     TextField("Ask what they are, or what's on them", text: $draft)
                         .padding(.horizontal, 18)
@@ -130,7 +139,11 @@ struct ChatView: View {
                     .foregroundStyle(Theme.secondary)
             }
         }
-        .onAppear { chat = Chat(context: context) }
+        .task {
+            // Load the model while the person reads the sheet, not when they press Send.
+            chat = Chat(context: context)
+            chat?.prewarm()
+        }
     }
 
     private func send() {
@@ -177,6 +190,8 @@ final class Chat {
 
     private(set) var lines: [Line] = []
     private(set) var isThinking = false
+    /// The reply so far while it is written; empty once it has a number in it.
+    private(set) var streaming: String?
     private let session: AskSession
 
     /// Nil when Apple Intelligence isn't available.
@@ -185,12 +200,27 @@ final class Chat {
         self.session = session
     }
 
+    func prewarm() { session.prewarm() }
+
+    /// Clears the chat and the model's memory of it; the next question sends the photo again.
+    func newTopic() {
+        guard !isThinking else { return }
+        session.reset()
+        lines = []
+    }
+
     func ask(_ question: String) async {
         lines.append(Line(kind: .question, text: question))
         isThinking = true
-        defer { isThinking = false }
+        defer { isThinking = false; streaming = nil }
         do {
-            let reply = try await session.ask(question)
+            var last: AskSession.Reply?
+            for try await reply in session.ask(question) {
+                last = reply
+                streaming = reply.answer ?? ""
+            }
+            streaming = nil
+            guard let reply = last else { throw CancellationError() }
             lines += reply.toolsRead.map { Line(kind: .receipt, text: "Read \($0)") }
             lines.append(reply.answer.map { Line(kind: .answer, text: $0) }
                 ?? Line(kind: .dropped, text: "The reply had a number in it, so the app hid it. Every number on this screen comes from Vision."))
