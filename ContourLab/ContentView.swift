@@ -86,6 +86,9 @@ struct StartView: View {
     let open: (Sample) -> Void
     @Binding var pickedItem: PhotosPickerItem?
     let takePhoto: () -> Void
+    #if DEBUG
+    @State private var showsPantry = false
+    #endif
 
     var body: some View {
         ScrollView {
@@ -112,6 +115,11 @@ struct StartView: View {
                 .padding(14)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(Theme.card.opacity(0.7), in: .rect(cornerRadius: 18))
+                #if DEBUG
+                Button("Pantry ideas (Debug)", systemImage: "refrigerator") { showsPantry = true }
+                    .font(.footnote)
+                    .sheet(isPresented: $showsPantry) { PantrySheet() }
+                #endif
             }
             .padding(16)
         }
