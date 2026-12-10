@@ -19,6 +19,7 @@
 		DAB1DB06B11C1010752BBF30 /* ContourLabApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80D0A2D66F3FA27ED624BECE /* ContourLabApp.swift */; };
 		E403B5B01448B86AF68B9E0F /* AskSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27BE68FA353AE6F98579CBB9 /* AskSheet.swift */; };
 		EC99E232FD4AC6A9CA32E04C /* CoinsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86BAC0A91C8D28BD2602E8C5 /* CoinsScreen.swift */; };
+		ED65B8D0B12796B02F56A08F /* PantrySheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 582FC71EFCCFAD3EF79CCDBD /* PantrySheet.swift */; };
 		EE0053D0ADE406EDAE2F9811 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D22F8F8A2325B32C8BB81951 /* Assets.xcassets */; };
 		FFA271031E68B984B811EC48 /* GuessCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92D529092655469ADE740E2C /* GuessCard.swift */; };
 /* End PBXBuildFile section */
@@ -28,6 +29,7 @@
 		27BE68FA353AE6F98579CBB9 /* AskSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AskSheet.swift; sourceTree = "<group>"; };
 		2973225FB2C72A650E29D918 /* CameraPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPicker.swift; sourceTree = "<group>"; };
 		53C0A960F20FBBC9258526AC /* ContourLabKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ContourLabKit; path = ContourLabKit; sourceTree = SOURCE_ROOT; };
+		582FC71EFCCFAD3EF79CCDBD /* PantrySheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PantrySheet.swift; sourceTree = "<group>"; };
 		72EE4A5A9F1A67115E809C78 /* TableView3D.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableView3D.swift; sourceTree = "<group>"; };
 		80D0A2D66F3FA27ED624BECE /* ContourLabApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContourLabApp.swift; sourceTree = "<group>"; };
 		86BAC0A91C8D28BD2602E8C5 /* CoinsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoinsScreen.swift; sourceTree = "<group>"; };
@@ -94,6 +96,7 @@
 				92D529092655469ADE740E2C /* GuessCard.swift */,
 				A82764B44B87842BDD9F8275 /* Info.plist */,
 				EF21FFEFF6C7ABB860EAB0B0 /* ModelNote.swift */,
+				582FC71EFCCFAD3EF79CCDBD /* PantrySheet.swift */,
 				16276AB844A39EEDFF216892 /* Samples.swift */,
 				A4123E18100EC6857C99B9FC /* ShapeViews.swift */,
 				EFDB8F50D7D3894BF0CA9807 /* SurfboardView.swift */,
@@ -185,6 +188,7 @@
 				5CFBC530B137592DB015920A /* CountObjectsIntent.swift in Sources */,
 				FFA271031E68B984B811EC48 /* GuessCard.swift in Sources */,
 				D2FE33C4E92F8B609904D354 /* ModelNote.swift in Sources */,
+				ED65B8D0B12796B02F56A08F /* PantrySheet.swift in Sources */,
 				508319D2C5B1A8FE4CA53120 /* Samples.swift in Sources */,
 				A9E9EE6240EAC77EE7BD8863 /* ShapeViews.swift in Sources */,
 				A9D4DA1A790F94C6C8B1FA2B /* SurfboardView.swift in Sources */,
