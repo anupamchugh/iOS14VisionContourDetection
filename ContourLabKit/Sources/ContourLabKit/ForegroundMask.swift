@@ -1,4 +1,5 @@
 import CoreGraphics
+import CoreImage
 import CoreVideo
 import Foundation
 import Vision
@@ -46,5 +47,19 @@ public struct ForegroundMask: ObjectMasking {
             }
         }
         return ObjectMask(width: width, height: height, pixels: pixels)
+    }
+
+    /// The photo's foreground subjects on a transparent background, at the photo's own size (or cropped to
+    /// the subjects' extent). Nil when the model finds no subject.
+    public func cutOut(_ image: CGImage, croppedToSubjects: Bool = false) throws -> CGImage? {
+        let request = VNGenerateForegroundInstanceMaskRequest()
+        let handler = VNImageRequestHandler(cgImage: image)
+        try handler.perform([request])
+        guard let observation = request.results?.first, !observation.allInstances.isEmpty else { return nil }
+        let buffer = try observation.generateMaskedImage(
+            ofInstances: observation.allInstances, from: handler, croppedToInstancesExtent: croppedToSubjects
+        )
+        let picture = CIImage(cvPixelBuffer: buffer)
+        return CIContext().createCGImage(picture, from: picture.extent)
     }
 }

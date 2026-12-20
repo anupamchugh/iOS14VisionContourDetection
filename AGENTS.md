@@ -7,6 +7,7 @@ Contour Lab counts and measures objects in a photo with Vision (coins, any shape
 - `project.yml` (XcodeGen) is the source of truth for `ContourLab.xcodeproj`, which is committed: after editing `project.yml` or adding, moving or deleting an app file, run `xcodegen generate` and commit the project with the change. Never hand-edit `project.pbxproj`.
 - `ContourLabKit/` is a local Swift package (iOS and macOS 27) with all counting, measuring, 3D-scene and chat logic, and the only tests. `ContourLab/` is the SwiftUI app, the App Intent and the camera; the app target has no test target.
 - `contourlab://import?mode=objects|surfboard&file=<name>` opens a picture Folio copied into the shared App Group `group.com.anupamchugh.alcor` (`Folio/Outbox/`), see `FolioImportLink.swift`. Keep the URL scheme, the App Group entitlement and that parser in step with Folio.
+- `ContourLabKit/Sources/ContourLabMCP/` and `contourlab-mcp/` are the MCP server. Its tools and schemas are the YAML header of `docs/specs/contourlab-mcp.md`: change the header first, then the handler; `MCPServerTests` fails when they drift.
 - `docs/beyond-coins.md` covers surfboard shooting, accuracy and next steps.
 
 ## Build and test

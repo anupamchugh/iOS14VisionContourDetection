@@ -60,6 +60,44 @@ What else Vision, ARKit and RealityKit could add, and what comes next, is in [do
 - **On-device model (iOS 27).** When Apple Intelligence is available, the app shows the photo to the on-device model with Foundation Models' `Attachment` and asks what the objects are. The model never counts: it's told not to, any reply containing a digit is dropped, and the number on screen always comes from Vision.
 - **Siri and Shortcuts.** `CountObjectsIntent` counts the objects in a photo without opening the app. Say *"Count objects with Contour Lab"*, or use it in a shortcut or on the Action button.
 
+## MCP server
+
+`contourlab-mcp` serves the same Vision tools to any MCP client (Amp, Claude, an app's own agent) over stdio. It is read-only: each tool reads the one picture you name, as a file path or base64, and returns numbers from Vision.
+
+| Tool | Gives |
+|---|---|
+| `count_round_objects` | The count, each circle's centre and radius, size groups and the summary sentence |
+| `measure_shapes` | Each object's length, width and roundness, called `long`, `round` or `compact`; centimetres with a reference coin |
+| `board_outline` | A surfboard's wide point, nose and tail widths and outline, from its typed length |
+| `trace_contours` | Each object's outline as a simplified closed path, with its centroid and mean colour, for apps that draw over a photo |
+| `foreground_mask` | A transparent PNG cut-out of the photo's subjects |
+
+The tools, their schemas and the plan for using them from Petal are declared in [docs/specs/contourlab-mcp.md](docs/specs/contourlab-mcp.md), and `swift test` fails if the server drifts from that file. Build it on a Mac with Xcode 27:
+
+```bash
+cd ContourLabKit
+swift build -c release --product contourlab-mcp
+```
+
+Register the built binary (use its absolute path; keep `ContourLabKit_ContourLabMCP.bundle` next to it). For Amp, add it to `amp.mcpServers` in your Amp settings; for Claude Code, add it to a project's `.mcp.json` or run `claude mcp add`:
+
+```json
+{
+  "mcpServers": {
+    "contourlab": {
+      "command": "/path/to/iOS14VisionContourDetection/ContourLabKit/.build/release/contourlab-mcp",
+      "args": []
+    }
+  }
+}
+```
+
+```bash
+claude mcp add contourlab -- /path/to/iOS14VisionContourDetection/ContourLabKit/.build/release/contourlab-mcp
+```
+
+In Amp's settings the same entry sits under the key `"amp.mcpServers"` instead of `"mcpServers"`. A tool failure comes back as a typed error (`file_not_found`, `unreadable_image` and so on, listed in the spec), not a crash.
+
 ## Run it
 
 ```bash
@@ -81,6 +119,7 @@ cd ContourLabKit && swift test
 | Path | What |
 |---|---|
 | `ContourLabKit/` | The counter as a Swift package: `BackgroundMask`, `ForegroundMask`, `CircleFinder`, `ContourCounter`, `ShapeCounter`, `ShapeMetrics`, `CountSummary`, `ColorSampler` plus `TableScene` for 3D, `BoardOutline`, and `AskSession` with its read-only `FactTool`s, with tests |
+| `ContourLabKit/Sources/ContourLabMCP/`, `contourlab-mcp/` | The MCP server: its tool handlers, and the executable that serves them. Tool schemas are read from `docs/specs/contourlab-mcp.md` |
 | `ContourLab/` | The SwiftUI app, the RealityKit table, the on-device model note and the App Intent |
 | `project.yml` | XcodeGen project for iPhone and iPad |
 
